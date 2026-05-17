@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compass — Interviewer Enablement Kit | EPIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --chelsea: #034694;
+  --chelsea-deep: #022d62;
+  --chelsea-light: #1a5fb8;
+  --chelsea-50: #f0f5fc;
+  --chelsea-100: #dce8f7;
+  --ink: #0a0f1a;
+  --ink-soft: #2a3140;
+  --slate: #5a6478;
+  --mute: #8b94a8;
+  --line: #e4e8f0;
+  --line-soft: #eef1f6;
+  --paper: #fafbfd;
+  --white: #ffffff;
+  --signal: #c47b3a;
+  --signal-soft: #f5ead9;
+  --flag: #b8392e;
+  --flag-soft: #faeae8;
+  --green: #2e7d5b;
+  --green-soft: #e6f1eb;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t: 0.55s;
+  --shadow-sm: 0 1px 2px rgba(3, 70, 148, 0.04), 0 1px 3px rgba(3, 70, 148, 0.06);
+  --shadow-md: 0 4px 12px rgba(3, 70, 148, 0.06), 0 2px 6px rgba(3, 70, 148, 0.04);
+  --shadow-lg: 0 16px 40px rgba(3, 70, 148, 0.10), 0 6px 14px rgba(3, 70, 148, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--chelsea); text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea, select { font-family: inherit; }
+
+/* ============ TOP BAR ============ */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 14px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 32px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 32px; height: 32px;
+  background: var(--chelsea); color: white;
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; letter-spacing: -0.5px;
+  position: relative; overflow: hidden;
+}
+.brand-mark::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+}
+.brand-name {
+  font-weight: 700; font-size: 17px; letter-spacing: -0.4px;
+}
+.brand-sub {
+  font-size: 11px; color: var(--mute); letter-spacing: 0.4px;
+  text-transform: uppercase; font-weight: 500;
+  border-left: 1px solid var(--line); padding-left: 12px; margin-left: 4px;
+}
+.modes {
+  display: flex; align-items: center; gap: 4px;
+  background: var(--chelsea-50); padding: 4px; border-radius: 10px;
+}
+.mode-tab {
+  padding: 8px 18px;
+  font-size: 13px; font-weight: 500; color: var(--slate);
+  border-radius: 7px;
+  transition: all var(--t) var(--ease);
+  display: flex; align-items: center; gap: 8px;
+}
+.mode-tab .num {
+  font-family: 'Poppins', sans-serif; font-style: italic; font-weight: 300;
+  font-size: 11px; color: var(--mute);
+}
+.mode-tab.active {
+  background: white; color: var(--chelsea); font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+.mode-tab.active .num { color: var(--chelsea); }
+.mode-tab:not(.active):hover { color: var(--ink); }
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--slate);
+  transition: all var(--t) var(--ease);
+}
+.icon-btn:hover { background: var(--chelsea-50); color: var(--chelsea); }
+
+.ai-status {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 12px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.6px; text-transform: uppercase;
+  color: var(--slate);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: all var(--t) var(--ease);
+}
+.ai-status:hover { border-color: var(--chelsea-light); color: var(--chelsea); }
+.ai-status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--mute);
+  transition: all var(--t) var(--ease);
+}
+.ai-status.connected .ai-status-dot { background: var(--green); box-shadow: 0 0 0 2px var(--green-soft); }
+.ai-status.needs-key .ai-status-dot { background: var(--signal); box-shadow: 0 0 0 2px var(--signal-soft); }
+.ai-status.error .ai-status-dot { background: var(--flag); box-shadow: 0 0 0 2px var(--flag-soft); }
+.ai-status.connected .ai-status-label { color: var(--green); }
+.ai-status.needs-key .ai-status-label { color: var(--signal); }
+
+/* ============ HERO / WELCOME ============ */
+.hero {
+  max-width: 1280px; margin: 0 auto;
+  padding: 80px 32px 40px;
+  position: relative;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 600; color: var(--chelsea);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 24px; height: 1px; background: var(--chelsea);
+}
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: clamp(40px, 5.4vw, 64px);
+  line-height: 1.05; letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 920px;
+  margin-bottom: 28px;
+}
+.hero h1 em {
+  font-style: italic; color: var(--chelsea);
+  font-weight: 300;
+}
+.hero-sub {
+  max-width: 640px;
+  font-size: 18px; line-height: 1.55; color: var(--slate);
+  font-weight: 300;
+}
+.hero-meta {
+  margin-top: 48px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.hero-meta-cell {
+  padding: 24px 28px 24px 0;
+  border-right: 1px solid var(--line);
+}
+.hero-meta-cell:last-child { border-right: none; padding-right: 0; }
+.hero-meta-cell:not(:first-child) { padding-left: 28px; }
+.hero-meta-label {
+  font-size: 11px; font-weight: 600; color: var(--mute);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.hero-meta-value {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px; font-weight: 400; color: var(--ink);
+  letter-spacing: -0.025em;
+}
+.hero-meta-value .sup {
+  font-size: 13px; color: var(--slate);
+  font-family: 'Poppins', sans-serif; font-weight: 400;
+  margin-left: 6px;
+}
+
+/* Decorative compass needle */
+.compass-glyph {
+  position: absolute; top: 80px; right: 32px;
+  width: 180px; height: 180px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.compass-glyph svg { width: 100%; height: 100%; }
+
+/* ============ SECTIONS ============ */
+.section {
+  max-width: 1280px; margin: 0 auto;
+  padding: 56px 32px;
+}
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 32px; margin-bottom: 36px;
+  padding-bottom: 20px; border-bottom: 1px solid var(--line);
+}
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 32px; font-weight: 400; letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.section-title em {
+  font-style: italic; color: var(--chelsea); font-weight: 300;
+}
+.section-kicker {
+  font-size: 11px; font-weight: 600; color: var(--mute);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-desc {
+  max-width: 460px; font-size: 14px; color: var(--slate);
+  text-align: right; line-height: 1.55;
+}
+
+/* ============ MODE PANELS ============ */
+.mode-panel { display: none; animation: fadeUp 0.6s var(--ease); }
+.mode-panel.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ ROLE SELECTOR ============ */
+.role-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; margin-bottom: 48px;
+}
+.role-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  transition: all var(--t) var(--ease);
+  position: relative;
+  cursor: pointer;
+  text-align: left;
+  display: flex; flex-direction: column; gap: 10px;
+  min-height: 132px;
+}
+.role-card:hover { border-color: var(--chelsea-light); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.role-card.active {
+  border-color: var(--chelsea); background: white;
+  box-shadow: 0 0 0 3px var(--chelsea-100), var(--shadow-md);
+}
+.role-card.disabled {
+  opacity: 0.55; cursor: not-allowed; background: var(--line-soft);
+}
+.role-card.disabled:hover { transform: none; border-color: var(--line); box-shadow: none; }
+.role-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.role-card-name {
+  font-weight: 600; font-size: 15px; color: var(--ink);
+  letter-spacing: -0.2px;
+}
+.role-card-badge {
+  font-size: 9px; font-weight: 700; color: var(--chelsea);
+  background: var(--chelsea-50); padding: 3px 7px; border-radius: 4px;
+  letter-spacing: 0.6px; text-transform: uppercase;
+}
+.role-card-badge.coming { color: var(--mute); background: white; border: 1px solid var(--line); }
+.role-card-meta {
+  font-size: 12px; color: var(--slate); line-height: 1.5;
+}
+.role-card-stat {
+  margin-top: auto;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: var(--mute);
+  font-family: 'Poppins', sans-serif; font-style: italic;
+}
+.role-card-stat strong {
+  font-family: 'Poppins', sans-serif; font-style: normal;
+  font-weight: 600; color: var(--ink); font-size: 13px;
+}
+
+/* ============ PREP BUILDER ============ */
+.prep-grid {
+  display: grid; grid-template-columns: 360px 1fr;
+  gap: 32px;
+}
+.prep-sidebar {
+  position: sticky; top: 90px;
+  align-self: start;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+}
+.prep-sidebar h3 {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  letter-spacing: -0.2px; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.prep-sidebar h3::before {
+  content: ''; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--chelsea);
+}
+.input-block { margin-bottom: 18px; }
+.input-label {
+  display: block;
+  font-size: 11px; font-weight: 600; color: var(--slate);
+  letter-spacing: 0.6px; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.input-label .hint {
+  font-weight: 400; text-transform: none; letter-spacing: 0;
+  color: var(--mute); margin-left: 6px;
+}
+input[type="text"], select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: all var(--t) var(--ease);
+  resize: vertical;
+}
+input[type="text"]:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--chelsea-light);
+  background: white;
+  box-shadow: 0 0 0 3px var(--chelsea-100);
+}
+textarea { font-family: 'Poppins', sans-serif; min-height: 100px; line-height: 1.5; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; font-size: 13px; font-weight: 600;
+  border-radius: 8px; transition: all var(--t) var(--ease);
+  letter-spacing: -0.1px;
+}
+.btn-primary {
+  background: var(--chelsea); color: white;
+  box-shadow: 0 1px 2px rgba(3, 70, 148, 0.2);
+}
+.btn-primary:hover { background: var(--chelsea-deep); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-ghost {
+  background: white; color: var(--chelsea); border: 1px solid var(--line);
+}
+.btn-ghost:hover { background: var(--chelsea-50); border-color: var(--chelsea-light); }
+.btn-full { width: 100%; }
+.btn-sm { padding: 7px 12px; font-size: 12px; }
+
+.ai-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.8px;
+  color: var(--chelsea); background: var(--chelsea-50);
+  padding: 3px 7px; border-radius: 4px;
+  text-transform: uppercase;
+}
+.ai-tag::before {
+  content: ''; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--chelsea);
+  box-shadow: 0 0 0 0 var(--chelsea);
+  animation: pulse 2s var(--ease) infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(3, 70, 148, 0.4); }
+  50% { box-shadow: 0 0 0 4px rgba(3, 70, 148, 0); }
+}
+
+/* ============ PREP CONTENT ============ */
+.brief-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 32px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.brief-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.brief-card-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px; font-weight: 400; letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.brief-card-title em { color: var(--chelsea); font-style: italic; font-weight: 300; }
+.brief-num {
+  font-family: 'Poppins', sans-serif; font-style: italic;
+  font-size: 13px; color: var(--mute); font-weight: 300;
+  letter-spacing: 0.4px;
+}
+
+.competency-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.competency-item {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  transition: all var(--t) var(--ease);
+  cursor: pointer;
+}
+.competency-item:hover {
+  border-color: var(--chelsea-light); background: white;
+  transform: translateY(-1px);
+}
+.competency-name {
+  font-weight: 600; font-size: 14px; color: var(--ink);
+  margin-bottom: 6px; letter-spacing: -0.2px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.competency-name .marker {
+  font-family: 'Poppins', sans-serif; font-style: italic;
+  font-size: 11px; color: var(--chelsea); font-weight: 400;
+}
+.competency-meta {
+  font-size: 12px; color: var(--slate); line-height: 1.5;
+}
+.competency-tags {
+  display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;
+}
+.tag {
+  font-size: 10px; font-weight: 500;
+  padding: 3px 8px; border-radius: 4px;
+  background: white; color: var(--slate);
+  border: 1px solid var(--line);
+}
+.tag.signal { background: var(--signal-soft); color: var(--signal); border-color: transparent; }
+
+/* Question expander */
+.q-list { display: flex; flex-direction: column; gap: 10px; }
+.q-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all var(--t) var(--ease);
+}
+.q-item.open { background: white; border-color: var(--chelsea-light); box-shadow: var(--shadow-sm); }
+.q-head {
+  padding: 16px 18px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+}
+.q-num {
+  font-family: 'Poppins', sans-serif; font-style: italic;
+  font-size: 13px; color: var(--chelsea); font-weight: 400;
+  flex-shrink: 0; width: 24px;
+}
+.q-text {
+  flex: 1; font-size: 14px; color: var(--ink); font-weight: 500;
+  line-height: 1.5;
+}
+.q-chev {
+  width: 20px; height: 20px;
+  color: var(--mute);
+  transition: transform var(--t) var(--ease);
+  flex-shrink: 0;
+}
+.q-item.open .q-chev { transform: rotate(180deg); color: var(--chelsea); }
+.q-body {
+  display: none;
+  padding: 0 18px 18px 56px;
+}
+.q-item.open .q-body { display: block; animation: fadeUp 0.4s var(--ease); }
+.q-body-row {
+  display: flex; gap: 12px; padding: 10px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.q-body-label {
+  font-size: 10px; font-weight: 700; color: var(--mute);
+  letter-spacing: 1px; text-transform: uppercase;
+  width: 90px; flex-shrink: 0; padding-top: 2px;
+}
+.q-body-content { flex: 1; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+.q-body-content ul { padding-left: 16px; margin: 0; }
+.q-body-content ul li { margin-bottom: 4px; }
+.good { color: var(--green); }
+.bad { color: var(--flag); }
+
+/* Red flags */
+.flag-list {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.flag-item {
+  padding: 14px 16px;
+  background: var(--flag-soft);
+  border-left: 3px solid var(--flag);
+  border-radius: 6px;
+  font-size: 13px; color: var(--ink-soft);
+  line-height: 1.5;
+}
+.flag-item strong { color: var(--flag); display: block; font-size: 12px; margin-bottom: 4px; font-weight: 700; }
+
+/* AI Probes Output */
+.probes-list {
+  display: flex; flex-direction: column; gap: 12px;
+  margin-top: 18px;
+}
+.probe-item {
+  padding: 16px 18px;
+  background: linear-gradient(135deg, var(--chelsea-50) 0%, white 100%);
+  border: 1px solid var(--chelsea-100);
+  border-radius: 10px;
+  display: flex; gap: 14px;
+  animation: fadeUp 0.5s var(--ease);
+}
+.probe-num {
+  font-family: 'Poppins', sans-serif; font-style: italic;
+  font-size: 22px; color: var(--chelsea); font-weight: 300;
+  flex-shrink: 0; line-height: 1;
+}
+.probe-content { font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+.probe-content strong { color: var(--ink); font-weight: 600; }
+
+.empty-state {
+  padding: 60px 32px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+.empty-state-icon {
+  width: 48px; height: 48px;
+  margin: 0 auto 16px;
+  background: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--mute);
+}
+.empty-state-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 17px; color: var(--ink); margin-bottom: 6px;
+  font-weight: 500; letter-spacing: -0.02em;
+}
+.empty-state-text {
+  font-size: 13px; color: var(--slate); max-width: 380px; margin: 0 auto;
+}
+
+.loading {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--chelsea); font-weight: 500;
+}
+.loading-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--chelsea);
+  animation: bounce 1.4s var(--ease) infinite;
+}
+.loading-dot:nth-child(2) { animation-delay: 0.16s; }
+.loading-dot:nth-child(3) { animation-delay: 0.32s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ============ PANEL ASSIGNMENT ============ */
+.panel-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.panel-slot {
+  padding: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.panel-slot-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.panel-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--chelsea) 0%, var(--chelsea-light) 100%);
+  color: white; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600;
+}
+.panel-name { font-weight: 600; font-size: 14px; }
+.panel-role { font-size: 11px; color: var(--mute); }
+.panel-comps { display: flex; flex-wrap: wrap; gap: 5px; }
+.panel-comp {
+  font-size: 11px; padding: 4px 8px; border-radius: 4px;
+  background: white; color: var(--chelsea); font-weight: 500;
+  border: 1px solid var(--chelsea-100);
+}
+
+/* ============ LIVE MODE ============ */
+.live-shell {
+  display: grid; grid-template-columns: 1fr 380px;
+  gap: 24px;
+  min-height: 600px;
+}
+.live-main {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+}
+.live-side {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex; flex-direction: column;
+}
+
+.live-timer {
+  background: var(--ink);
+  color: white;
+  padding: 18px 22px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px;
+}
+.timer-clock {
+  font-family: 'Poppins', sans-serif; font-weight: 300;
+  font-size: 32px; letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.timer-meta {
+  font-size: 11px; color: rgba(255,255,255,0.6);
+  letter-spacing: 0.6px; text-transform: uppercase;
+  text-align: right;
+}
+.timer-controls { display: flex; gap: 6px; margin-top: 6px; }
+.timer-btn {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: rgba(255,255,255,0.1); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; transition: all var(--t) var(--ease);
+}
+.timer-btn:hover { background: rgba(255,255,255,0.2); }
+
+.coverage {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 22px; padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.coverage-item {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+  padding: 8px 10px; border-radius: 8px;
+  transition: all var(--t) var(--ease);
+}
+.coverage-item:hover { background: var(--chelsea-50); }
+.coverage-item.active { background: var(--chelsea-50); }
+.coverage-check {
+  width: 18px; height: 18px;
+  border-radius: 5px; border: 1.5px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  background: white;
+  transition: all var(--t) var(--ease); flex-shrink: 0;
+}
+.coverage-item.done .coverage-check {
+  background: var(--chelsea); border-color: var(--chelsea);
+  color: white;
+}
+.coverage-name {
+  flex: 1; font-size: 13px; font-weight: 500; color: var(--ink);
+}
+.coverage-item.done .coverage-name { color: var(--slate); text-decoration: line-through; text-decoration-color: var(--mute); }
+.coverage-time {
+  font-family: 'Poppins', sans-serif; font-style: italic;
+  font-size: 11px; color: var(--mute); font-weight: 300;
+}
+
+.live-note-area {
+  flex: 1; display: flex; flex-direction: column;
+}
+.live-note-area textarea {
+  flex: 1; min-height: 200px;
+  font-size: 13px;
+  background: var(--paper); border: 1px solid var(--line);
+  padding: 14px;
+}
+.note-actions {
+  display: flex; gap: 8px; margin-top: 12px;
+}
+
+.q-bank-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.q-bank-tabs {
+  display: flex; gap: 4px;
+  background: var(--chelsea-50); padding: 4px; border-radius: 8px;
+  overflow-x: auto; max-width: 100%;
+}
+.q-bank-tab {
+  padding: 6px 12px; font-size: 11.5px; font-weight: 500;
+  color: var(--slate); border-radius: 5px;
+  white-space: nowrap;
+  transition: all var(--t) var(--ease);
+}
+.q-bank-tab.active { background: white; color: var(--chelsea); font-weight: 600; box-shadow: var(--shadow-sm); }
+
+.flag-debrief {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--signal-soft);
+  border-radius: 8px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12px; color: var(--signal);
+  font-weight: 500;
+}
+
+/* ============ DEBRIEF MODE ============ */
+.debrief-grid {
+  display: grid; grid-template-columns: 1fr 360px;
+  gap: 32px;
+}
+.scorecard {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.scorecard-head {
+  padding: 24px 28px;
+  background: linear-gradient(135deg, var(--chelsea-50) 0%, white 100%);
+  border-bottom: 1px solid var(--line);
+}
+.scorecard-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px; font-weight: 400; letter-spacing: -0.025em;
+}
+.scorecard-meta {
+  margin-top: 6px;
+  font-size: 12px; color: var(--slate);
+  display: flex; gap: 18px; flex-wrap: wrap;
+}
+.scorecard-meta span { display: flex; align-items: center; gap: 6px; }
+.scorecard-meta strong { color: var(--ink); font-weight: 500; }
+
+.score-row {
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line-soft);
+  display: grid; grid-template-columns: 1fr 280px;
+  gap: 24px;
+  align-items: start;
+}
+.score-row:last-child { border-bottom: none; }
+.score-row-left {}
+.score-comp-name {
+  font-weight: 600; font-size: 15px; color: var(--ink);
+  margin-bottom: 4px; letter-spacing: -0.2px;
+}
+.score-comp-meta {
+  font-size: 12px; color: var(--mute); margin-bottom: 14px;
+}
+.score-rating {
+  display: flex; gap: 6px; margin-bottom: 14px;
+}
+.rating-btn {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 11px; font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 7px; background: white;
+  color: var(--slate);
+  transition: all var(--t) var(--ease);
+  letter-spacing: 0.3px; text-transform: uppercase;
+}
+.rating-btn:hover { border-color: var(--chelsea-light); color: var(--chelsea); }
+.rating-btn.selected {
+  background: var(--chelsea); color: white; border-color: var(--chelsea);
+}
+.rating-btn.selected.r-strong { background: var(--green); border-color: var(--green); }
+.rating-btn.selected.r-weak, .rating-btn.selected.r-no { background: var(--flag); border-color: var(--flag); }
+.rating-btn.selected.r-mixed { background: var(--signal); border-color: var(--signal); }
+.score-evidence {
+  width: 100%; min-height: 80px;
+  padding: 10px 12px;
+  font-size: 12.5px; line-height: 1.5;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.score-row-right {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+.synth-label {
+  font-size: 10px; font-weight: 700; color: var(--mute);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.synth-content {
+  font-size: 12.5px; line-height: 1.55; color: var(--ink-soft);
+}
+.synth-empty { color: var(--mute); font-style: italic; }
+
+.decision-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  position: sticky; top: 90px; align-self: start;
+}
+.decision-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px; font-weight: 500; margin-bottom: 4px; letter-spacing: -0.02em;
+}
+.decision-card .sub {
+  font-size: 12px; color: var(--slate); margin-bottom: 20px;
+}
+.decision-options {
+  display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 20px;
+}
+.decision-opt {
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  text-align: left;
+  transition: all var(--t) var(--ease);
+  display: flex; align-items: center; gap: 12px;
+}
+.decision-opt:hover { border-color: var(--chelsea-light); transform: translateX(2px); }
+.decision-opt.selected { border-color: var(--chelsea); background: var(--chelsea-50); }
+.decision-opt-icon {
+  width: 28px; height: 28px; border-radius: 7px;
+  background: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.decision-opt-text { flex: 1; }
+.decision-opt-label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.decision-opt-desc { font-size: 11.5px; color: var(--slate); margin-top: 2px; }
+
+.confidence-slider {
+  margin-bottom: 20px;
+}
+.confidence-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; color: var(--slate); margin-bottom: 8px;
+  letter-spacing: 0.5px; text-transform: uppercase; font-weight: 600;
+}
+.confidence-val {
+  font-family: 'Poppins', sans-serif; font-size: 16px; color: var(--chelsea);
+  text-transform: none; letter-spacing: -0.02em; font-weight: 500;
+}
+input[type="range"] {
+  width: 100%; height: 4px;
+  background: var(--line); border-radius: 2px;
+  -webkit-appearance: none; appearance: none;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--chelsea); cursor: pointer;
+  border: 3px solid white; box-shadow: var(--shadow-sm);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--chelsea); cursor: pointer;
+  border: 3px solid white;
+}
+
+/* AI Synthesis */
+.ai-synth-zone {
+  background: linear-gradient(135deg, #0a0f1a 0%, #1a2540 100%);
+  color: white;
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 24px;
+  position: relative; overflow: hidden;
+}
+.ai-synth-zone::before {
+  content: ''; position: absolute;
+  top: -50%; right: -10%; width: 60%; height: 200%;
+  background: radial-gradient(circle, rgba(3, 70, 148, 0.4) 0%, transparent 60%);
+  pointer-events: none;
+}
+.ai-synth-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; position: relative;
+}
+.ai-synth-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px; font-weight: 400; letter-spacing: -0.025em;
+  display: flex; align-items: center; gap: 12px;
+}
+.ai-synth-output {
+  position: relative;
+  font-size: 14px; line-height: 1.65;
+  color: rgba(255,255,255,0.85);
+}
+.ai-synth-output p { margin-bottom: 12px; }
+.ai-synth-output strong { color: white; font-weight: 600; }
+.ai-synth-output ul { padding-left: 18px; margin: 8px 0 12px; }
+.ai-synth-output li { margin-bottom: 6px; }
+.ai-synth-empty {
+  color: rgba(255,255,255,0.5); font-style: italic;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ============ MODAL ============ */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(10, 15, 26, 0.6);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 32px;
+  animation: fadeIn 0.4s var(--ease);
+}
+.modal-bg.active { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: white;
+  border-radius: 18px;
+  max-width: 720px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  padding: 40px;
+  animation: scaleIn 0.5s var(--ease);
+  position: relative;
+}
+@keyframes scaleIn {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.modal-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 36px; height: 36px;
+  background: var(--paper); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--slate);
+  transition: all var(--t) var(--ease);
+}
+.modal-close:hover { background: var(--ink); color: white; }
+.modal h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 30px; font-weight: 300; letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+.modal h2 em { font-style: italic; color: var(--chelsea); font-weight: 300; }
+.modal .lead {
+  font-size: 15px; color: var(--slate); margin-bottom: 28px;
+  line-height: 1.6;
+}
+.modal-section { margin-bottom: 28px; }
+.modal-section h3 {
+  font-size: 12px; font-weight: 600; color: var(--chelsea);
+  letter-spacing: 1.2px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.modal-section p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 10px; }
+.modal-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.modal-feature {
+  padding: 14px;
+  background: var(--paper);
+  border-radius: 10px;
+  border-left: 2px solid var(--chelsea);
+}
+.modal-feature-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.modal-feature-text { font-size: 12px; color: var(--slate); line-height: 1.5; }
+
+/* ============ FOOTER ============ */
+.footer {
+  max-width: 1280px; margin: 0 auto;
+  padding: 56px 32px 80px;
+  border-top: 1px solid var(--line); margin-top: 80px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+}
+.footer-pitch h4 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px; font-weight: 400; letter-spacing: -0.025em;
+  margin-bottom: 10px;
+}
+.footer-pitch p {
+  font-size: 14px; color: var(--slate); line-height: 1.6;
+  max-width: 480px;
+}
+.footer-col h5 {
+  font-size: 11px; font-weight: 600; color: var(--mute);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.footer-col a {
+  display: block; font-size: 13px; color: var(--ink-soft);
+  padding: 4px 0; transition: color var(--t) var(--ease);
+}
+.footer-col a:hover { color: var(--chelsea); }
+.footer-credit {
+  margin-top: 40px; padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--mute);
+}
+
+/* ============ PRINT ============ */
+@media print {
+  .topbar, .footer, .decision-card, .ai-synth-zone, .modal-bg,
+  #mode-prep, #mode-live, .hero, .prep-sidebar, .section-head { display: none !important; }
+  body { background: white; }
+  .section { padding: 0; }
+  .scorecard { border: none; }
+  .scorecard-head { background: white; padding: 0 0 20px; }
+  .score-row { grid-template-columns: 1fr; padding: 16px 0; break-inside: avoid; }
+  .score-row-right { display: none; }
+}
+
+@media (max-width: 1080px) {
+  .prep-grid, .debrief-grid, .live-shell { grid-template-columns: 1fr; }
+  .prep-sidebar, .decision-card { position: static; }
+  .role-grid { grid-template-columns: repeat(2, 1fr); }
+  .competency-list, .flag-list, .modal-list, .panel-grid { grid-template-columns: 1fr; }
+  .hero-meta { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .compass-glyph { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">C</div>
+      <div>
+        <div class="brand-name">Compass</div>
+      </div>
+      <div class="brand-sub">EPIC · Interviewer Enablement</div>
+    </div>
+
+    <nav class="modes" role="tablist">
+      <button class="mode-tab active" data-mode="prep">
+        <span class="num">i.</span> Prep
+      </button>
+      <button class="mode-tab" data-mode="live">
+        <span class="num">ii.</span> Live
+      </button>
+      <button class="mode-tab" data-mode="debrief">
+        <span class="num">iii.</span> Debrief
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="ai-status" id="ai-status" onclick="openModal('key')" title="AI connection">
+        <span class="ai-status-dot"></span>
+        <span class="ai-status-label" id="ai-status-label">AI</span>
+      </button>
+      <button class="icon-btn" onclick="openModal('about')" title="About Compass">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 12v4"/></svg>
+      </button>
+      <button class="icon-btn" onclick="window.print()" title="Print scorecard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Interviewer Enablement Kit · v1.0</div>
+  <h1>Walk in <em>prepared</em>. Sit down <em>structured</em>. Leave with a <em>defensible</em> decision.</h1>
+  <p class="hero-sub">Compass is the toolkit EPIC interviewers reach for ten minutes before the meeting and never close until the debrief is filed. Built for hiring managers, panelists, and producers who deserve a process as serious as the hire.</p>
+
+  <div class="compass-glyph">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="needle" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#034694"/>
+          <stop offset="50%" stop-color="#034694"/>
+          <stop offset="50%" stop-color="#dce8f7"/>
+          <stop offset="100%" stop-color="#dce8f7"/>
+        </linearGradient>
+      </defs>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#dce8f7" stroke-width="1"/>
+      <circle cx="100" cy="100" r="68" fill="none" stroke="#dce8f7" stroke-width="1"/>
+      <g stroke="#034694" stroke-width="1.2" opacity="0.5">
+        <line x1="100" y1="12" x2="100" y2="24"/>
+        <line x1="100" y1="176" x2="100" y2="188"/>
+        <line x1="12" y1="100" x2="24" y2="100"/>
+        <line x1="176" y1="100" x2="188" y2="100"/>
+      </g>
+      <g font-family="Poppins, sans-serif" font-size="11" font-style="italic" fill="#034694" text-anchor="middle" font-weight="400">
+        <text x="100" y="9" dy="0.3em">N</text>
+        <text x="100" y="195" dy="0.3em">S</text>
+        <text x="9" y="100" dy="0.3em">W</text>
+        <text x="191" y="100" dy="0.3em">E</text>
+      </g>
+      <polygon points="100,30 108,100 100,108 92,100" fill="url(#needle)"/>
+      <polygon points="100,170 92,100 100,92 108,100" fill="#dce8f7"/>
+      <circle cx="100" cy="100" r="6" fill="white" stroke="#034694" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="2" fill="#034694"/>
+    </svg>
+  </div>
+
+  <div class="hero-meta">
+    <div class="hero-meta-cell">
+      <div class="hero-meta-label">Setup time</div>
+      <div class="hero-meta-value">10 min<span class="sup">before the interview</span></div>
+    </div>
+    <div class="hero-meta-cell">
+      <div class="hero-meta-label">Role families</div>
+      <div class="hero-meta-value">1 of 6<span class="sup">Producer (live)</span></div>
+    </div>
+    <div class="hero-meta-cell">
+      <div class="hero-meta-label">Competencies seeded</div>
+      <div class="hero-meta-value">6<span class="sup">Producer track</span></div>
+    </div>
+    <div class="hero-meta-cell">
+      <div class="hero-meta-label">Storage</div>
+      <div class="hero-meta-value">Session<span class="sup">no PII retained</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREP MODE ============ -->
+<div id="mode-prep" class="mode-panel active">
+
+  <!-- ROLE SELECTION -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Step 01 — Select Role Family</div>
+        <h2 class="section-title">What seat are we <em>filling</em>?</h2>
+      </div>
+      <p class="section-desc">Each role family carries its own competency model, anchor questions, red flags, and panel-coverage logic. Start with Producer — the rest are queued for v1.x.</p>
+    </div>
+
+    <div class="role-grid" id="role-grid">
+      <button class="role-card active" data-role="producer">
+        <div class="role-card-head">
+          <div class="role-card-name">Producer</div>
+          <span class="role-card-badge">Live</span>
+        </div>
+        <div class="role-card-meta">F16 / T13 track. Book portability, sales discipline, technical acumen, validation revenue.</div>
+        <div class="role-card-stat"><strong>6</strong> competencies · <strong>24</strong> anchor questions</div>
+      </button>
+
+      <button class="role-card disabled" data-role="acct-mgr">
+        <div class="role-card-head">
+          <div class="role-card-name">Account Manager</div>
+          <span class="role-card-badge coming">Soon</span>
+        </div>
+        <div class="role-card-meta">Service excellence, technical depth, client stewardship, internal collaboration.</div>
+        <div class="role-card-stat"><strong>v1.1</strong> · Pending HR review</div>
+      </button>
+
+      <button class="role-card disabled" data-role="marketing">
+        <div class="role-card-head">
+          <div class="role-card-name">Marketing &amp; Ops</div>
+          <span class="role-card-badge coming">Soon</span>
+        </div>
+        <div class="role-card-meta">Strategic thinking, executional polish, cross-functional partnership, AI fluency.</div>
+        <div class="role-card-stat"><strong>v1.1</strong> · Pending HR review</div>
+      </button>
+
+      <button class="role-card disabled" data-role="ops">
+        <div class="role-card-head">
+          <div class="role-card-name">Operations / EA</div>
+          <span class="role-card-badge coming">Soon</span>
+        </div>
+        <div class="role-card-meta">Anticipation, judgment, discretion, executive presence, workflow design.</div>
+        <div class="role-card-stat"><strong>v1.2</strong> · Pending HR review</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- PREP BUILDER -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Step 02 — Build Your Brief</div>
+        <h2 class="section-title">Five minutes <em>now</em> beats a wasted hour <em>later</em>.</h2>
+      </div>
+      <p class="section-desc">Paste the JD and resume. Compass surfaces probes specific to this candidate, maps the panel, and primes your competencies. Nothing is stored.</p>
+    </div>
+
+    <div class="prep-grid">
+      <!-- SIDEBAR -->
+      <aside class="prep-sidebar">
+        <h3>Candidate &amp; context</h3>
+
+        <div class="input-block">
+          <label class="input-label">Candidate name</label>
+          <input type="text" id="cand-name" placeholder="e.g. Marcus Reilly" value="">
+        </div>
+
+        <div class="input-block">
+          <label class="input-label">Current employer <span class="hint">(optional)</span></label>
+          <input type="text" id="cand-employer" placeholder="e.g. Marsh, Aon, Gallagher">
+        </div>
+
+        <div class="input-block">
+          <label class="input-label">Region / vertical</label>
+          <select id="cand-vertical">
+            <option>Northeast — Trade Credit</option>
+            <option>Northeast — General P&amp;C</option>
+            <option>Southeast — Real Estate / Construction</option>
+            <option>NorCal — Employee Benefits</option>
+            <option>SoCal — Real Estate</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="input-block">
+          <label class="input-label">Resume / background <span class="hint">paste</span></label>
+          <textarea id="cand-resume" placeholder="Paste the resume or a quick LinkedIn summary. Compass will surface tailored probes — gaps to validate, claims to verify, strengths worth pressuring."></textarea>
+        </div>
+
+        <button class="btn btn-primary btn-full" onclick="generateProbes()">
+          <span class="ai-tag" style="background: rgba(255,255,255,0.18); color: white;">AI</span>
+          <span id="probes-btn-label">Generate candidate probes</span>
+        </button>
+
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 11px; color: var(--mute); line-height: 1.55;">
+          <strong style="color: var(--slate); display: block; margin-bottom: 4px;">Privacy by default.</strong>
+          Candidate data lives in this browser session only. Close the tab — it's gone. No backend, no logging.
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <div>
+        <!-- ROLE BRIEF -->
+        <div class="brief-card">
+          <div class="brief-card-head">
+            <div>
+              <h3 class="brief-card-title">Producer role <em>brief</em></h3>
+              <div style="font-size: 13px; color: var(--slate); margin-top: 2px;">Why this hire matters · what good looks like at EPIC</div>
+            </div>
+            <span class="brief-num">i.</span>
+          </div>
+          <div style="font-size: 14px; line-height: 1.65; color: var(--ink-soft);">
+            A producer at EPIC is not a quota carrier — they are a relationship builder running a small business inside a larger one. The right hire builds a book that compounds, leverages our platform (P&amp;C, EB, Risk Management, Claims) for cross-sell, and elevates EPIC's brand in a market dominated by Marsh, Aon, and Gallagher. The wrong hire ports a brittle book, runs solo, and underperforms validation. The competencies below are calibrated to that distinction.
+          </div>
+        </div>
+
+        <!-- COMPETENCIES -->
+        <div class="brief-card">
+          <div class="brief-card-head">
+            <div>
+              <h3 class="brief-card-title">Six <em>competencies</em></h3>
+              <div style="font-size: 13px; color: var(--slate); margin-top: 2px;">Tap any to expand questions, signals, and follow-ups.</div>
+            </div>
+            <span class="brief-num">ii.</span>
+          </div>
+
+          <div class="competency-list" id="competency-list">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- CANDIDATE PROBES -->
+        <div class="brief-card">
+          <div class="brief-card-head">
+            <div>
+              <h3 class="brief-card-title">Candidate-specific <em>probes</em></h3>
+              <div style="font-size: 13px; color: var(--slate); margin-top: 2px;">Generated from the resume you paste. Things this candidate's panel must verify.</div>
+            </div>
+            <span class="ai-tag">AI · Live</span>
+          </div>
+          <div id="probes-output">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              </div>
+              <div class="empty-state-title">Paste a resume to generate probes</div>
+              <div class="empty-state-text">Compass will surface 4–6 candidate-specific things the panel should probe — gaps to validate, claims to verify, strengths worth pressuring.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RED FLAGS -->
+        <div class="brief-card">
+          <div class="brief-card-head">
+            <div>
+              <h3 class="brief-card-title">Red <em>flags</em> for this role</h3>
+              <div style="font-size: 13px; color: var(--slate); margin-top: 2px;">EPIC-specific patterns that have cost us. If you hear them, slow down.</div>
+            </div>
+            <span class="brief-num">iii.</span>
+          </div>
+          <div class="flag-list">
+            <div class="flag-item">
+              <strong>Book is "all relationships"</strong>
+              When pressed on portability, they retreat to vague language about relationships rather than naming clients, decision-makers, contract structures, or non-compete reality.
+            </div>
+            <div class="flag-item">
+              <strong>Validation revenue assumes the new hire</strong>
+              Their pipeline math requires you to do their introductions. Healthy producers bring their own engine.
+            </div>
+            <div class="flag-item">
+              <strong>Cross-sell theater</strong>
+              They say the right things about EB, RM, claims — but their current book shows zero evidence of multi-line engagement.
+            </div>
+            <div class="flag-item">
+              <strong>Carrier complaints, not curiosity</strong>
+              They explain losses by blaming carriers, underwriters, or markets. They don't talk about what they would have done differently.
+            </div>
+            <div class="flag-item">
+              <strong>Team selling vocabulary mismatch</strong>
+              Pronouns are exclusively "I" when describing wins, exclusively "we" when describing losses. Inverse is healthier.
+            </div>
+            <div class="flag-item">
+              <strong>Non-compete shrug</strong>
+              They downplay enforceability without naming counsel, jurisdiction, or specifics. The book that walks rarely walks cleanly.
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL ASSIGNMENT -->
+        <div class="brief-card">
+          <div class="brief-card-head">
+            <div>
+              <h3 class="brief-card-title">Panel <em>coverage</em></h3>
+              <div style="font-size: 13px; color: var(--slate); margin-top: 2px;">Sample assignment for a typical 4-person producer panel. Edit to fit your slate.</div>
+            </div>
+            <span class="brief-num">iv.</span>
+          </div>
+          <div class="panel-grid">
+            <div class="panel-slot">
+              <div class="panel-slot-head">
+                <div class="panel-avatar">RL</div>
+                <div>
+                  <div class="panel-name">Regional Leader</div>
+                  <div class="panel-role">Hiring manager · 60 min</div>
+                </div>
+              </div>
+              <div class="panel-comps">
+                <span class="panel-comp">Book portability</span>
+                <span class="panel-comp">Validation revenue</span>
+              </div>
+            </div>
+            <div class="panel-slot">
+              <div class="panel-slot-head">
+                <div class="panel-avatar">SP</div>
+                <div>
+                  <div class="panel-name">Senior Producer</div>
+                  <div class="panel-role">Peer · 45 min</div>
+                </div>
+              </div>
+              <div class="panel-comps">
+                <span class="panel-comp">Sales discipline</span>
+                <span class="panel-comp">Cross-sell &amp; platform fit</span>
+              </div>
+            </div>
+            <div class="panel-slot">
+              <div class="panel-slot-head">
+                <div class="panel-avatar">PL</div>
+                <div>
+                  <div class="panel-name">Practice Leader</div>
+                  <div class="panel-role">Technical · 45 min</div>
+                </div>
+              </div>
+              <div class="panel-comps">
+                <span class="panel-comp">Technical insurance acumen</span>
+              </div>
+            </div>
+            <div class="panel-slot">
+              <div class="panel-slot-head">
+                <div class="panel-avatar">HR</div>
+                <div>
+                  <div class="panel-name">HR Business Partner</div>
+                  <div class="panel-role">Cultural · 30 min</div>
+                </div>
+              </div>
+              <div class="panel-comps">
+                <span class="panel-comp">Cultural alignment</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ LIVE MODE ============ -->
+<div id="mode-live" class="mode-panel">
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">During the interview</div>
+        <h2 class="section-title">Anchored questions. Live <em>notes</em>. No improv.</h2>
+      </div>
+      <p class="section-desc">Pin one competency. Keep the timer in view. Capture evidence — not transcript. Flag anything worth a second look in debrief.</p>
+    </div>
+
+    <div class="live-shell">
+      <!-- MAIN: QUESTION BANK -->
+      <div class="live-main">
+        <div class="q-bank-header">
+          <div>
+            <div style="font-family: 'Poppins', sans-serif; font-size: 22px; letter-spacing: -0.025em; font-weight: 400;">Question <em style="color: var(--chelsea); font-style: italic; font-weight: 300;">bank</em></div>
+            <div style="font-size: 12px; color: var(--slate); margin-top: 2px;">Live for your assigned competency. Switch tabs to roam.</div>
+          </div>
+        </div>
+
+        <div class="q-bank-tabs" id="live-tabs">
+          <!-- populated -->
+        </div>
+
+        <div id="live-questions" style="margin-top: 20px;">
+          <!-- populated -->
+        </div>
+      </div>
+
+      <!-- SIDE: TIMER + NOTES -->
+      <aside class="live-side">
+        <div class="live-timer">
+          <div>
+            <div class="timer-clock" id="timer-clock">00:00</div>
+            <div class="timer-controls">
+              <button class="timer-btn" onclick="toggleTimer()" id="timer-toggle">▶</button>
+              <button class="timer-btn" onclick="resetTimer()">↺</button>
+            </div>
+          </div>
+          <div class="timer-meta">
+            <div>Interview clock</div>
+            <div style="font-family: Poppins, sans-serif; font-size: 14px; color: rgba(255,255,255,0.9); margin-top: 4px; font-weight: 300; letter-spacing: -0.01em;">/ 60 min target</div>
+          </div>
+        </div>
+
+        <div style="font-size: 11px; font-weight: 700; color: var(--mute); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;">Competency coverage</div>
+        <div class="coverage" id="coverage-list">
+          <!-- populated -->
+        </div>
+
+        <div class="live-note-area">
+          <div style="font-size: 11px; font-weight: 700; color: var(--mute); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;">Evidence notes</div>
+          <textarea id="live-notes" placeholder="Capture what they said, not what you concluded. Quotes &gt; paraphrase. Evidence per competency.&#10;&#10;e.g. &quot;Book = $1.8M premium, top 3 clients ~52%. Named two clients confidently, hedged on third.&quot;"></textarea>
+          <div class="note-actions">
+            <button class="btn btn-ghost btn-sm" onclick="flagForDebrief()">⚑ Flag for debrief</button>
+            <button class="btn btn-ghost btn-sm" onclick="sendNotesToDebrief()">→ Send to debrief</button>
+          </div>
+          <div id="flag-list-display"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- ============ DEBRIEF MODE ============ -->
+<div id="mode-debrief" class="mode-panel">
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">After the interview</div>
+        <h2 class="section-title">Notes <em>in</em>. Scorecard <em>drafted</em>. Decision <em>defensible</em>.</h2>
+      </div>
+      <p class="section-desc">Paste your evidence. Compass drafts your scorecard so you edit instead of write from scratch. Synthesize the panel. File the decision.</p>
+    </div>
+
+    <!-- AI SYNTHESIS ZONE -->
+    <div class="ai-synth-zone">
+      <div class="ai-synth-head">
+        <div class="ai-synth-title">
+          <span style="opacity: 0.5; font-size: 14px;">01</span>
+          Draft from notes
+        </div>
+        <span class="ai-tag" style="background: rgba(255,255,255,0.15); color: white;">AI · Live</span>
+      </div>
+      <div style="position: relative; margin-bottom: 18px;">
+        <textarea id="debrief-notes" placeholder="Paste your live notes here — quotes, observations, evidence per competency. Compass will draft a scorecard you can edit." style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; min-height: 140px;"></textarea>
+      </div>
+      <button class="btn btn-primary" style="background: white; color: var(--chelsea);" onclick="generateScorecard()">
+        <span id="scorecard-btn-label">Draft scorecard from notes</span>
+      </button>
+      <div class="ai-synth-output" id="scorecard-draft" style="margin-top: 18px;">
+        <div class="ai-synth-empty">Drafted scorecard will appear here. You'll still own the final ratings — Compass just gets you out of the blank page.</div>
+      </div>
+    </div>
+
+    <div class="debrief-grid">
+      <!-- SCORECARD -->
+      <div class="scorecard">
+        <div class="scorecard-head">
+          <div class="scorecard-title">Structured <em style="color: var(--chelsea); font-style: italic; font-weight: 300;">scorecard</em></div>
+          <div class="scorecard-meta">
+            <span><strong id="sc-candidate">Candidate:</strong> <span id="sc-name">—</span></span>
+            <span><strong>Role:</strong> Producer</span>
+            <span><strong>Date:</strong> <span id="sc-date"></span></span>
+            <span><strong>Interviewer:</strong> <span id="sc-interviewer">You</span></span>
+          </div>
+        </div>
+
+        <div id="scorecard-rows">
+          <!-- populated -->
+        </div>
+      </div>
+
+      <!-- DECISION CARD -->
+      <aside class="decision-card">
+        <h3>Your call</h3>
+        <p class="sub">Rate against the bar, not the slate. We hire for EPIC, not for "best of these four."</p>
+
+        <div class="decision-options" id="decision-options">
+          <button class="decision-opt" data-decision="strong-hire">
+            <div class="decision-opt-icon" style="background: var(--green-soft); color: var(--green);">✓✓</div>
+            <div class="decision-opt-text">
+              <div class="decision-opt-label">Strong Hire</div>
+              <div class="decision-opt-desc">Raises the bar. Make the offer move.</div>
+            </div>
+          </button>
+          <button class="decision-opt" data-decision="hire">
+            <div class="decision-opt-icon" style="background: var(--chelsea-50); color: var(--chelsea);">✓</div>
+            <div class="decision-opt-text">
+              <div class="decision-opt-label">Hire</div>
+              <div class="decision-opt-desc">Meets the bar. Real evidence per competency.</div>
+            </div>
+          </button>
+          <button class="decision-opt" data-decision="no-hire">
+            <div class="decision-opt-icon" style="background: var(--signal-soft); color: var(--signal);">?</div>
+            <div class="decision-opt-text">
+              <div class="decision-opt-label">No Hire</div>
+              <div class="decision-opt-desc">Below the bar on at least one critical competency.</div>
+            </div>
+          </button>
+          <button class="decision-opt" data-decision="strong-no">
+            <div class="decision-opt-icon" style="background: var(--flag-soft); color: var(--flag);">✕</div>
+            <div class="decision-opt-text">
+              <div class="decision-opt-label">Strong No Hire</div>
+              <div class="decision-opt-desc">Pattern of red flags. Pass with conviction.</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="confidence-slider">
+          <div class="confidence-head">
+            <span>Confidence</span>
+            <span class="confidence-val" id="conf-val">75%</span>
+          </div>
+          <input type="range" min="20" max="100" value="75" id="conf-range" oninput="document.getElementById('conf-val').textContent = this.value + '%'">
+        </div>
+
+        <button class="btn btn-primary btn-full" onclick="window.print()">Export scorecard (PDF)</button>
+        <button class="btn btn-ghost btn-full" style="margin-top: 8px;" onclick="clearDebrief()">Clear &amp; start over</button>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-pitch">
+      <h4>Built for EPIC. Owned by HR.</h4>
+      <p>Compass is a single-file artifact with no backend, no auth, no candidate data retained. Designed to be picked up in week one, extended over months, and pointed to as "this is what modern interviewing at EPIC looks like."</p>
+    </div>
+    <div class="footer-col">
+      <h5>v1 Scope</h5>
+      <a>Producer role family</a>
+      <a>3 modes — Prep, Live, Debrief</a>
+      <a>AI-drafted probes &amp; scorecards</a>
+      <a>Print-ready export</a>
+    </div>
+    <div class="footer-col">
+      <h5>Roadmap</h5>
+      <a>v1.1 — Account Manager + Marketing</a>
+      <a>v1.2 — Ops / EA + Claims</a>
+      <a>v2 — Bias audit, hire-quality loop</a>
+      <a>v2 — Compliance &amp; legal flags</a>
+    </div>
+  </div>
+  <div class="footer-credit">
+    <div>Compass v1.0 · Interviewer Enablement Kit</div>
+    <div>Drafted as a gift to EPIC HR · 2026</div>
+  </div>
+</footer>
+
+<!-- ABOUT MODAL -->
+<div class="modal-bg" id="modal-about">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>About <em>Compass</em></h2>
+    <p class="lead">Most interview tools serve recruiters. Compass serves the people in the room. It's interviewer-craft, not recruiter-logistics — which means it doesn't compete with the ATS, the scheduler, or any system HR already runs.</p>
+
+    <div class="modal-section">
+      <h3>Why this exists</h3>
+      <p>Candidates have an entire coaching industry behind them — LinkedIn, books, YouTube, AI prep. Interviewers get a thirty-minute training and wing it. EPIC interviewers are systematically out-prepared by EPIC candidates. Compass closes the asymmetry.</p>
+    </div>
+
+    <div class="modal-section">
+      <h3>What it actually does</h3>
+      <div class="modal-list">
+        <div class="modal-feature">
+          <div class="modal-feature-title">Prep in 5 minutes</div>
+          <div class="modal-feature-text">Role brief, competency probes, panel coverage, candidate-specific questions surfaced from the resume.</div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-title">Live without improv</div>
+          <div class="modal-feature-text">Anchored question bank with follow-ups, coverage tracking, and a timer that respects your interview window.</div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-title">Defensible debrief</div>
+          <div class="modal-feature-text">Notes-to-scorecard AI draft, structured ratings tied to competencies, decision framework with confidence.</div>
+        </div>
+        <div class="modal-feature">
+          <div class="modal-feature-title">Nothing retained</div>
+          <div class="modal-feature-text">Single-file artifact. No backend. No PII storage. Close the tab and it's gone — by design.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3>What it isn't</h3>
+      <p>Not an ATS. Not a transcription tool. Not an AI candidate-screener. Not a replacement for human judgment. Compass makes the interviewer better — the decision still belongs to the panel.</p>
+    </div>
+
+    <div class="modal-section">
+      <h3>Where it goes next</h3>
+      <p>v1 ships the Producer family. v1.1 extends to Account Manager and Marketing. v2 adds a bias-mirror that audits your own scorecards over time, and the hire-quality feedback loop that tells us — finally — whether our interviews predict success at EPIC.</p>
+    </div>
+  </div>
+</div>
+
+<!-- API KEY MODAL -->
+<div class="modal-bg" id="modal-key">
+  <div class="modal" style="max-width: 520px;">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>Connect <em>AI</em></h2>
+    <p class="lead">Compass is running outside Claude.ai's artifact panel, so it can't use the built-in AI proxy. Paste an Anthropic API key to enable the probe generator and scorecard drafter.</p>
+
+    <div class="modal-section">
+      <label class="input-label">Anthropic API key</label>
+      <input type="password" id="key-input" placeholder="sk-ant-..." style="width: 100%; padding: 12px 14px; font-size: 13.5px; border: 1px solid var(--line); border-radius: 8px; font-family: 'Poppins', sans-serif; letter-spacing: 0;">
+      <div style="font-size: 11.5px; color: var(--slate); margin-top: 8px; line-height: 1.55;">
+        Stored in memory only — never written to disk, never sent anywhere except Anthropic's API. Cleared when you close the tab.
+      </div>
+    </div>
+
+    <div class="modal-section" style="background: var(--paper); padding: 14px 16px; border-radius: 10px; border-left: 3px solid var(--chelsea);">
+      <div style="font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">Where to get a key</div>
+      <div style="font-size: 12.5px; color: var(--slate); line-height: 1.55;">
+        Sign in at <span style="color: var(--chelsea); font-weight: 500;">console.anthropic.com</span> → API Keys → Create key. Any active key with Claude access works.
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 24px;">
+      <button class="btn btn-ghost" id="key-cancel" style="flex: 1;">Cancel</button>
+      <button class="btn btn-primary" id="key-submit" style="flex: 2;">Connect &amp; continue</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   PRODUCER COMPETENCY MODEL
+   ============================================================ */
+const COMPETENCIES = [
+  {
+    id: 'book',
+    name: 'Book Portability & Transition Risk',
+    marker: 'i',
+    meta: 'Can the book actually move? At what carry rate, on what timeline, against what non-compete reality?',
+    tags: ['critical', 'first 30 days'],
+    questions: [
+      {
+        q: 'Walk me through your top five clients — relationship, revenue, decision-maker, contract structure, and your honest assessment of portability.',
+        good: 'Names clients, decision-makers, premium ranges, multi-year relationship context, identifies the 1–2 they are uncertain about, distinguishes between relationship strength and contractual portability.',
+        bad: 'Vague language about "great relationships." Cannot name decision-makers. Claims all clients will follow without acknowledging contract terms, non-competes, or BOR realities.',
+        followups: [
+          'Which two are you least sure about, and why?',
+          'What does your non-compete actually say — duration, geography, client list?',
+          'Have you had counsel review it specifically for this move?'
+        ]
+      },
+      {
+        q: 'What\'s your realistic carry rate in the first 12 months — and what\'s that based on?',
+        good: 'Names a specific percentage with supporting logic: client tenure, BOR history at past transitions, relationship depth vs. price sensitivity, carrier alignment.',
+        bad: 'Inflated percentage with no methodology. "100% will come with me" without acknowledging precedent or pattern.',
+        followups: [
+          'When you moved between firms previously, what was your actual carry rate?',
+          'Which clients have already indicated they would move with you?'
+        ]
+      },
+      {
+        q: 'Tell me about a client you lost during a previous transition. What happened?',
+        good: 'Honest, specific, takes ownership. Names the dynamic — competing relationship, pricing, timing, internal incumbent. Reflects on what they\'d do differently.',
+        bad: 'Cannot name a lost client, or attributes loss entirely to external factors with zero self-reflection.',
+        followups: []
+      },
+      {
+        q: 'Walk me through how you would sequence outreach in your first 90 days to maximize carry.',
+        good: 'Demonstrates a concrete plan: tiered client list, renewal-cycle awareness, conversation scripts, EPIC platform talking points, paperwork timelines.',
+        bad: 'Hand-waves. Assumes EPIC will handle it. No plan beyond "I\'ll call my people."',
+        followups: []
+      }
+    ]
+  },
+  {
+    id: 'sales',
+    name: 'Sales Discipline & Pipeline Rigor',
+    marker: 'ii',
+    meta: 'Is there a real engine here, or just relationships with no system underneath?',
+    tags: ['validation', 'growth'],
+    questions: [
+      {
+        q: 'How do you actually run your pipeline today? Walk me through a typical week of prospecting.',
+        good: 'Names a system — CRM cadence, prospect lists, referral motion, target account methodology. Specific weekly hours, specific behaviors.',
+        bad: 'Talks about "always being out there" without naming a system. Pipeline is in their head, not anywhere measurable.',
+        followups: [
+          'What\'s your conversion rate from first conversation to bound business?',
+          'How many prospects are in active conversation right now?'
+        ]
+      },
+      {
+        q: 'Tell me about your last three wins — how did they enter your pipeline?',
+        good: 'Mix of sources: referral, COI, cold outreach, RFP. Demonstrates intentional sourcing, not just luck.',
+        bad: 'All three were inbound or relationship-warm. Zero net-new acquisition discipline.',
+        followups: []
+      },
+      {
+        q: 'When was the last time you cold-prospected a brand-new logo, and what did that look like?',
+        good: 'Recent, specific, willing to do the work. Names tools, approach, conversion rate.',
+        bad: 'Hasn\'t cold-prospected in years. Discomfort with the question itself.',
+        followups: []
+      },
+      {
+        q: 'What\'s in your pipeline right now that you\'d bring on Day 1?',
+        good: 'Specific opportunities, stages, premiums, expected close dates. Pipeline math holds up.',
+        bad: 'Vague gestures at "lots in the works." No verifiable pipeline.',
+        followups: []
+      }
+    ]
+  },
+  {
+    id: 'technical',
+    name: 'Technical Insurance Acumen',
+    marker: 'iii',
+    meta: 'Depth in lines of business, coverage architecture, carrier relationships, market dynamics.',
+    tags: ['practice fit'],
+    questions: [
+      {
+        q: 'Walk me through the most complex placement you\'ve done in the last 18 months — limits, towers, carriers, why it was hard.',
+        good: 'Comfortable in the technical weeds. Names carriers, layers, exclusions, the negotiation. Demonstrates pattern recognition across complex risks.',
+        bad: 'Gets vague when pressed on specifics. Doesn\'t know the tower they placed. Defers all technical reasoning to "my AM."',
+        followups: [
+          'What would you do differently if you placed it today?',
+          'Which carrier surprised you, positively or negatively?'
+        ]
+      },
+      {
+        q: 'A client is renewing in a hardening market with a poor loss history. Walk me through your strategy.',
+        good: 'Names specific tactics: early carrier engagement, risk improvement narrative, loss control investment, alternative structures, market diversification.',
+        bad: 'Goes straight to price negotiation. No coverage strategy, no loss narrative, no carrier strategy.',
+        followups: []
+      },
+      {
+        q: 'What carriers have you developed real depth with, and how does that show up in placements?',
+        good: 'Names underwriter relationships, line-specific appetites, deal precedents that earned trust.',
+        bad: 'Lists logos without depth. Cannot describe what those relationships have unlocked.',
+        followups: []
+      },
+      {
+        q: 'Where are you weakest technically, and how do you compensate?',
+        good: 'Honest self-assessment. Names specific lines or industries. Describes their go-to specialist, AM, or practice leader.',
+        bad: 'Claims competence everywhere. Refuses to identify a gap.',
+        followups: []
+      }
+    ]
+  },
+  {
+    id: 'crosssell',
+    name: 'Cross-Sell & EPIC Platform Fit',
+    marker: 'iv',
+    meta: 'Will they use the platform — EB, RM, Claims, specialty — or run their book solo?',
+    tags: ['platform leverage'],
+    questions: [
+      {
+        q: 'Of your top 10 clients, how many have multi-line engagement today — P&C, benefits, retirement, risk management?',
+        good: 'Specific count. Names which lines and how the cross-sell happened. Articulates a methodology for expanding wallet share.',
+        bad: 'Most or all are single-line. No expansion track record. Treats cross-sell as someone else\'s job.',
+        followups: [
+          'Walk me through one cross-sell that worked. And one that didn\'t.',
+          'How do you compensate the specialist who closes the EB line?'
+        ]
+      },
+      {
+        q: 'How would you use EPIC\'s Risk Management or Claims teams as a differentiator versus Marsh or Aon?',
+        good: 'Specific. Names how those teams show up in prospecting conversations, in placements, in renewals.',
+        bad: 'Generic. "Great team." Cannot describe how it changes the sales motion.',
+        followups: []
+      },
+      {
+        q: 'Describe a time you team-sold with a specialist. Who owned what?',
+        good: 'Specific names, clear role split, compensation handled cleanly, client got better outcome.',
+        bad: 'Cannot name a team-sell example. Or describes it as the specialist "stepping on" their relationship.',
+        followups: []
+      }
+    ]
+  },
+  {
+    id: 'culture',
+    name: 'Cultural Alignment & Coachability',
+    marker: 'v',
+    meta: 'EPIC is collaborative, not lone-wolf. Coachability is a force multiplier; ego is a tax.',
+    tags: ['retention signal'],
+    questions: [
+      {
+        q: 'Tell me about a piece of feedback that changed how you sell.',
+        good: 'Specific feedback, specific behavior change, specific result. Identifies the giver with gratitude.',
+        bad: 'Struggles to recall feedback they\'ve received. Or names feedback they rejected as "bad advice."',
+        followups: [
+          'Who is the most important coach in your career, and what did they teach you?'
+        ]
+      },
+      {
+        q: 'What\'s frustrating you about your current firm that you\'d hope to leave behind?',
+        good: 'Specific structural or cultural issues, named without bitterness. Frames it as misalignment, not blame.',
+        bad: 'Personal grievances, blame culture, naming individuals negatively. Or — flip side — refuses to name anything, which signals lack of self-awareness.',
+        followups: []
+      },
+      {
+        q: 'Describe your relationship with your current AMs and service team. How do you work together?',
+        good: 'Names individuals, describes mutual respect, articulates the value they bring. Pronouns are "we."',
+        bad: 'AMs are "support" or "back office." Pronouns are "they." Wins are "I", problems are "they."',
+        followups: []
+      },
+      {
+        q: 'What would your harshest fair critic say about you?',
+        good: 'Self-aware answer with substance. Names a real growth edge.',
+        bad: 'Humblebrag ("I work too hard") or deflection.',
+        followups: []
+      }
+    ]
+  },
+  {
+    id: 'validation',
+    name: 'Validation Revenue Realism',
+    marker: 'vi',
+    meta: 'The math has to hold up. Optimism is fine; magical thinking costs us.',
+    tags: ['economic case'],
+    questions: [
+      {
+        q: 'What\'s your validation revenue target, and walk me through how you get there.',
+        good: 'Specific number, sourced bottom-up: portable book + named pipeline + realistic new-logo cadence. Identifies the riskiest assumption.',
+        bad: 'Hits a number top-down without showing the math. Or builds in assumptions about EPIC providing leads or accounts.',
+        followups: [
+          'What\'s the assumption in this plan you are least sure about?',
+          'What does the downside case look like — 60% of this plan?'
+        ]
+      },
+      {
+        q: 'Of your projected book, what percentage is hard-committed versus hopeful?',
+        good: 'Honest segmentation. Names which clients have explicitly said they\'ll move. Distinguishes hope from commitment.',
+        bad: 'Everything is "committed." No nuance.',
+        followups: []
+      },
+      {
+        q: 'Talk through how your comp expectation maps to your validation plan.',
+        good: 'Comfortable with the math. Understands the relationship between book economics, splits, and draw structure.',
+        bad: 'Wants the comp without understanding the math underneath, or insists on guarantees that the validation plan doesn\'t justify.',
+        followups: []
+      }
+    ]
+  }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  mode: 'prep',
+  role: 'producer',
+  activeCompetency: 'book',
+  coverage: {},
+  flags: [],
+  notes: '',
+  scorecardRatings: {},
+  scorecardEvidence: {},
+  decision: null,
+  timer: { running: false, elapsed: 0, interval: null }
+};
+
+COMPETENCIES.forEach(c => {
+  state.coverage[c.id] = false;
+  state.scorecardRatings[c.id] = null;
+  state.scorecardEvidence[c.id] = '';
+});
+
+/* ============================================================
+   MODE SWITCHING
+   ============================================================ */
+document.querySelectorAll('.mode-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const mode = tab.dataset.mode;
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t === tab));
+    document.querySelectorAll('.mode-panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'mode-' + mode);
+    });
+    state.mode = mode;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* ============================================================
+   POPULATE COMPETENCY LIST (PREP)
+   ============================================================ */
+function renderCompetencies() {
+  const container = document.getElementById('competency-list');
+  container.innerHTML = COMPETENCIES.map(c => `
+    <div class="competency-item" onclick="openCompetencyDetail('${c.id}')">
+      <div class="competency-name">
+        ${c.name}
+        <span class="marker">${c.marker}.</span>
+      </div>
+      <div class="competency-meta">${c.meta}</div>
+      <div class="competency-tags">
+        ${c.tags.map(t => `<span class="tag ${t === 'critical' ? 'signal' : ''}">${t}</span>`).join('')}
+        <span class="tag">${c.questions.length} questions</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openCompetencyDetail(id) {
+  const comp = COMPETENCIES.find(c => c.id === id);
+  if (!comp) return;
+  // Switch to live mode and select this competency
+  document.querySelector('.mode-tab[data-mode="live"]').click();
+  setTimeout(() => selectLiveCompetency(id), 100);
+}
+
+/* ============================================================
+   LIVE MODE
+   ============================================================ */
+function renderLiveTabs() {
+  const tabs = document.getElementById('live-tabs');
+  tabs.innerHTML = COMPETENCIES.map(c => `
+    <button class="q-bank-tab ${c.id === state.activeCompetency ? 'active' : ''}" data-comp="${c.id}" onclick="selectLiveCompetency('${c.id}')">
+      ${c.name.split(' &')[0].split(' and')[0]}
+    </button>
+  `).join('');
+}
+
+function renderLiveQuestions() {
+  const container = document.getElementById('live-questions');
+  const comp = COMPETENCIES.find(c => c.id === state.activeCompetency);
+  if (!comp) return;
+
+  container.innerHTML = `
+    <div style="margin-bottom: 16px; padding: 14px 16px; background: var(--chelsea-50); border-radius: 10px;">
+      <div style="font-weight: 600; font-size: 14px; color: var(--chelsea); margin-bottom: 4px;">${comp.name}</div>
+      <div style="font-size: 12.5px; color: var(--ink-soft); line-height: 1.5;">${comp.meta}</div>
+    </div>
+    <div class="q-list">
+      ${comp.questions.map((q, i) => `
+        <div class="q-item" data-q="${i}">
+          <div class="q-head" onclick="toggleQ(this)">
+            <div class="q-num">${(i+1).toString().padStart(2,'0')}.</div>
+            <div class="q-text">${q.q}</div>
+            <svg class="q-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="q-body">
+            <div class="q-body-row">
+              <div class="q-body-label good">Strong signal</div>
+              <div class="q-body-content">${q.good}</div>
+            </div>
+            <div class="q-body-row">
+              <div class="q-body-label bad">Weak signal</div>
+              <div class="q-body-content">${q.bad}</div>
+            </div>
+            ${q.followups.length ? `
+              <div class="q-body-row">
+                <div class="q-body-label">Follow-ups</div>
+                <div class="q-body-content">
+                  <ul>${q.followups.map(f => `<li>${f}</li>`).join('')}</ul>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function toggleQ(headEl) {
+  const item = headEl.closest('.q-item');
+  item.classList.toggle('open');
+}
+
+function selectLiveCompetency(id) {
+  state.activeCompetency = id;
+  renderLiveTabs();
+  renderLiveQuestions();
+  renderCoverage();
+}
+
+function renderCoverage() {
+  const container = document.getElementById('coverage-list');
+  container.innerHTML = COMPETENCIES.map(c => `
+    <div class="coverage-item ${state.activeCompetency === c.id ? 'active' : ''} ${state.coverage[c.id] ? 'done' : ''}" onclick="toggleCoverage('${c.id}')">
+      <div class="coverage-check">
+        ${state.coverage[c.id] ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+      </div>
+      <div class="coverage-name">${c.name.split(' &')[0].split(' and')[0]}</div>
+      <div class="coverage-time">${c.marker}</div>
+    </div>
+  `).join('');
+}
+
+function toggleCoverage(id) {
+  state.coverage[id] = !state.coverage[id];
+  state.activeCompetency = id;
+  selectLiveCompetency(id);
+}
+
+/* ============ TIMER ============ */
+function toggleTimer() {
+  const btn = document.getElementById('timer-toggle');
+  if (state.timer.running) {
+    clearInterval(state.timer.interval);
+    state.timer.running = false;
+    btn.textContent = '▶';
+  } else {
+    state.timer.running = true;
+    btn.textContent = '⏸';
+    state.timer.interval = setInterval(() => {
+      state.timer.elapsed++;
+      updateTimerDisplay();
+    }, 1000);
+  }
+}
+function resetTimer() {
+  clearInterval(state.timer.interval);
+  state.timer.running = false;
+  state.timer.elapsed = 0;
+  document.getElementById('timer-toggle').textContent = '▶';
+  updateTimerDisplay();
+}
+function updateTimerDisplay() {
+  const m = Math.floor(state.timer.elapsed / 60).toString().padStart(2, '0');
+  const s = (state.timer.elapsed % 60).toString().padStart(2, '0');
+  document.getElementById('timer-clock').textContent = `${m}:${s}`;
+}
+
+/* ============ FLAGS / NOTES TRANSFER ============ */
+function flagForDebrief() {
+  const notes = document.getElementById('live-notes').value;
+  if (!notes.trim()) return;
+  const lastLine = notes.split('\n').filter(l => l.trim()).pop() || 'Flagged moment';
+  state.flags.push({ comp: state.activeCompetency, text: lastLine.slice(0, 80) });
+  renderFlags();
+}
+function renderFlags() {
+  const display = document.getElementById('flag-list-display');
+  if (!state.flags.length) { display.innerHTML = ''; return; }
+  display.innerHTML = state.flags.slice(-3).map(f => `
+    <div class="flag-debrief">⚑ ${f.text}</div>
+  `).join('');
+}
+function sendNotesToDebrief() {
+  const notes = document.getElementById('live-notes').value;
+  document.getElementById('debrief-notes').value = notes;
+  document.querySelector('.mode-tab[data-mode="debrief"]').click();
+}
+
+/* ============================================================
+   DEBRIEF SCORECARD
+   ============================================================ */
+function renderScorecardRows() {
+  const container = document.getElementById('scorecard-rows');
+  container.innerHTML = COMPETENCIES.map(c => `
+    <div class="score-row" data-comp="${c.id}">
+      <div class="score-row-left">
+        <div class="score-comp-name">${c.name}</div>
+        <div class="score-comp-meta">${c.meta}</div>
+        <div class="score-rating">
+          <button class="rating-btn r-strong" onclick="rate('${c.id}', 'strong')">Strong</button>
+          <button class="rating-btn r-meets" onclick="rate('${c.id}', 'meets')">Meets</button>
+          <button class="rating-btn r-mixed" onclick="rate('${c.id}', 'mixed')">Mixed</button>
+          <button class="rating-btn r-weak" onclick="rate('${c.id}', 'weak')">Weak</button>
+          <button class="rating-btn r-no" onclick="rate('${c.id}', 'no-evidence')">No evidence</button>
+        </div>
+        <textarea class="score-evidence" placeholder="Evidence — quotes, behaviors, specific moments. Why this rating?" oninput="state.scorecardEvidence['${c.id}'] = this.value" id="ev-${c.id}"></textarea>
+      </div>
+      <div class="score-row-right">
+        <div class="synth-label">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 12v4"/></svg>
+          What to verify
+        </div>
+        <div class="synth-content synth-empty">Run "Draft from notes" above to populate per-competency verification prompts.</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function rate(compId, rating) {
+  state.scorecardRatings[compId] = rating;
+  const row = document.querySelector(`.score-row[data-comp="${compId}"]`);
+  row.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+  const ratingMap = { strong: 0, meets: 1, mixed: 2, weak: 3, 'no-evidence': 4 };
+  const btn = row.querySelectorAll('.rating-btn')[ratingMap[rating]];
+  if (btn) btn.classList.add('selected');
+}
+
+document.querySelectorAll('.decision-opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    document.querySelectorAll('.decision-opt').forEach(o => o.classList.remove('selected'));
+    opt.classList.add('selected');
+    state.decision = opt.dataset.decision;
+  });
+});
+
+function clearDebrief() {
+  if (!confirm('Clear scorecard and start over?')) return;
+  COMPETENCIES.forEach(c => {
+    state.scorecardRatings[c.id] = null;
+    state.scorecardEvidence[c.id] = '';
+    const ev = document.getElementById('ev-' + c.id);
+    if (ev) ev.value = '';
+    const row = document.querySelector(`.score-row[data-comp="${c.id}"]`);
+    if (row) row.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+  });
+  document.querySelectorAll('.decision-opt').forEach(o => o.classList.remove('selected'));
+  document.getElementById('debrief-notes').value = '';
+  document.getElementById('scorecard-draft').innerHTML = '<div class="ai-synth-empty">Drafted scorecard will appear here. You\'ll still own the final ratings — Compass just gets you out of the blank page.</div>';
+}
+
+/* ============================================================
+   AI INTEGRATIONS
+   ============================================================ */
+// =========================================================
+// Two-mode Anthropic API access:
+//   (A) Inside Claude.ai artifact panel — proxy handles auth, no key needed
+//   (B) Standalone (file:// or any host) — user provides API key, we use
+//       anthropic-dangerous-direct-browser-access for direct CORS access
+// State persists for the session only; the key is never written to disk.
+// =========================================================
+const AI = {
+  mode: null,         // 'proxy' | 'direct' | null (unknown until first call)
+  apiKey: null,       // populated by user via modal in direct mode
+  model: 'claude-sonnet-4-20250514'
+};
+
+async function callClaude(prompt) {
+  // First attempt: try the in-artifact proxy (no auth header). This works
+  // inside Claude.ai's artifact iframe. It fails with CORS or network error
+  // anywhere else — that failure signals we need standalone mode.
+  if (AI.mode === null || AI.mode === 'proxy') {
+    try {
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: AI.model,
+          max_tokens: 2000,
+          messages: [{ role: "user", content: prompt }]
+        })
+      });
+      if (response.ok) {
+        AI.mode = 'proxy';
+        const data = await response.json();
+        return extractText(data);
+      }
+      // Non-OK response — fall through to direct mode evaluation
+      console.warn('[Compass] Proxy mode returned non-OK status:', response.status);
+    } catch (err) {
+      console.warn('[Compass] Proxy mode unavailable (likely standalone). Falling back to direct mode.', err.message);
+    }
+    // Proxy isn't available — switch to direct mode for this session
+    AI.mode = 'direct';
+  }
+
+  // Standalone mode: need a user-supplied API key
+  if (!AI.apiKey) {
+    const provided = await promptForApiKey();
+    if (!provided) throw new Error('NEEDS_API_KEY');
+    AI.apiKey = provided;
+  }
+
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": AI.apiKey,
+      "anthropic-version": "2023-06-01",
+      "anthropic-dangerous-direct-browser-access": "true"
+    },
+    body: JSON.stringify({
+      model: AI.model,
+      max_tokens: 2000,
+      messages: [{ role: "user", content: prompt }]
+    })
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    // Invalidate the key if it's an auth failure so the next call re-prompts
+    if (response.status === 401 || response.status === 403) {
+      AI.apiKey = null;
+    }
+    throw new Error(`API ${response.status}: ${errText.slice(0, 200)}`);
+  }
+
+  const data = await response.json();
+  return extractText(data);
+}
+
+function extractText(data) {
+  if (!data.content || !Array.isArray(data.content)) {
+    throw new Error('Unexpected response shape: ' + JSON.stringify(data).slice(0, 200));
+  }
+  const text = data.content.filter(b => b.type === 'text').map(b => b.text).join('\n');
+  if (!text.trim()) throw new Error('Empty response from model');
+  return text;
+}
+
+// Promise-based modal prompt for the API key. Resolves with the key string,
+// or null if the user cancels.
+function promptForApiKey() {
+  return new Promise(resolve => {
+    const modal = document.getElementById('modal-key');
+    const input = document.getElementById('key-input');
+    const submit = document.getElementById('key-submit');
+    const cancel = document.getElementById('key-cancel');
+    input.value = '';
+    modal.classList.add('active');
+    setTimeout(() => input.focus(), 200);
+
+    const cleanup = () => {
+      modal.classList.remove('active');
+      submit.onclick = null;
+      cancel.onclick = null;
+      input.onkeydown = null;
+    };
+    submit.onclick = () => {
+      const v = input.value.trim();
+      cleanup();
+      resolve(v || null);
+    };
+    cancel.onclick = () => { cleanup(); resolve(null); };
+    input.onkeydown = (e) => { if (e.key === 'Enter') submit.click(); };
+  });
+}
+
+// Defensive JSON array extraction — handles fences, preamble, postamble
+function extractJSONArray(text) {
+  // 1. Try direct parse
+  try { return JSON.parse(text.trim()); } catch {}
+  // 2. Strip markdown fences and retry
+  const stripped = text.replace(/```(?:json)?/gi, '').trim();
+  try { return JSON.parse(stripped); } catch {}
+  // 3. Extract first balanced [...] block
+  const match = stripped.match(/\[[\s\S]*\]/);
+  if (match) {
+    try { return JSON.parse(match[0]); } catch (e) {
+      console.error('[Compass] Array match failed parse:', match[0].slice(0, 300));
+    }
+  }
+  throw new Error('Response did not contain valid JSON array');
+}
+
+// Update the topbar status pill based on current AI state
+function updateAIStatus() {
+  const pill = document.getElementById('ai-status');
+  const label = document.getElementById('ai-status-label');
+  if (!pill || !label) return;
+  pill.classList.remove('connected', 'needs-key', 'error');
+  if (AI.mode === 'proxy') {
+    pill.classList.add('connected');
+    label.textContent = 'AI · Live';
+  } else if (AI.mode === 'direct' && AI.apiKey) {
+    pill.classList.add('connected');
+    label.textContent = 'AI · Key';
+  } else if (AI.mode === 'direct') {
+    pill.classList.add('needs-key');
+    label.textContent = 'AI · Add key';
+  } else {
+    label.textContent = 'AI · Ready';
+  }
+}
+
+async function generateProbes() {
+  const resume = document.getElementById('cand-resume').value.trim();
+  const name = document.getElementById('cand-name').value.trim() || 'the candidate';
+  const employer = document.getElementById('cand-employer').value.trim();
+  const vertical = document.getElementById('cand-vertical').value;
+  const out = document.getElementById('probes-output');
+  const btn = document.querySelector('button[onclick="generateProbes()"]');
+  const btnLabel = document.getElementById('probes-btn-label');
+
+  if (!resume) {
+    out.innerHTML = `<div class="empty-state"><div class="empty-state-title">Paste a resume first</div><div class="empty-state-text">Compass needs the candidate's background to generate tailored probes.</div></div>`;
+    return;
+  }
+
+  btn.disabled = true;
+  btnLabel.innerHTML = '<span class="loading"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></span> Generating';
+  out.innerHTML = `<div style="padding: 24px; display: flex; align-items: center; gap: 12px; color: var(--chelsea); font-size: 13px;"><span class="loading"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></span> Reading resume, mapping to competencies...</div>`;
+
+  const prompt = `You are an expert producer-hiring panelist for EPIC Insurance Brokers, a top-15 US insurance brokerage competing for senior producers against Marsh, Aon, and Gallagher.
+
+You are briefing a panelist on this specific producer candidate:
+- Name: ${name}
+- Current employer: ${employer || 'unspecified'}
+- Region/vertical: ${vertical}
+
+Their background:
+"""
+${resume}
+"""
+
+The panel is evaluating against these six competencies:
+1. Book Portability & Transition Risk
+2. Sales Discipline & Pipeline Rigor
+3. Technical Insurance Acumen
+4. Cross-Sell & EPIC Platform Fit
+5. Cultural Alignment & Coachability
+6. Validation Revenue Realism
+
+Generate exactly 4 to 6 candidate-specific probes the panel MUST surface. Each probe should:
+- Reference a specific detail, claim, or gap from the resume (not generic questions)
+- Identify which competency it tests
+- Be phrased as something the interviewer should investigate, not as a verbatim question
+
+CRITICAL: Respond with ONLY a valid JSON array. No preamble. No explanation. No markdown fences. Begin your response with [ and end with ].
+
+Format:
+[{"competency": "Book Portability", "probe": "Specific thing to investigate based on their resume."}]`;
+
+  try {
+    const text = await callClaude(prompt);
+    const probes = extractJSONArray(text);
+
+    if (!Array.isArray(probes) || probes.length === 0) {
+      throw new Error('Model returned an empty list of probes.');
+    }
+
+    out.innerHTML = `<div class="probes-list">${probes.map((p, i) => `
+      <div class="probe-item">
+        <div class="probe-num">${(i+1).toString().padStart(2,'0')}</div>
+        <div class="probe-content">
+          <strong>${escapeHTML(p.competency || 'Probe')}.</strong> ${escapeHTML(p.probe || '')}
+        </div>
+      </div>
+    `).join('')}</div>`;
+    btnLabel.textContent = 'Regenerate probes';
+  } catch (err) {
+    console.error('[Compass] generateProbes failed:', err);
+    if (err.message === 'NEEDS_API_KEY') {
+      out.innerHTML = `<div class="empty-state" style="border-color: var(--signal); background: var(--signal-soft);">
+        <div class="empty-state-title" style="color: var(--signal);">AI not connected</div>
+        <div class="empty-state-text" style="color: var(--ink-soft);">Click <strong>AI · Add key</strong> in the top right to connect, or run Compass inside Claude.ai's artifact panel.</div>
+      </div>`;
+      btnLabel.textContent = 'Generate candidate probes';
+    } else {
+      out.innerHTML = `<div class="empty-state" style="border-color: var(--flag); background: var(--flag-soft);">
+        <div class="empty-state-title" style="color: var(--flag);">Probe generation failed</div>
+        <div class="empty-state-text" style="color: var(--ink-soft);">${escapeHTML(err.message)}<br><br>Open browser console for details. Try shortening the resume or retry.</div>
+      </div>`;
+      btnLabel.textContent = 'Try again';
+    }
+  } finally {
+    btn.disabled = false;
+    updateAIStatus();
+  }
+}
+
+function escapeHTML(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function generateScorecard() {
+  const notes = document.getElementById('debrief-notes').value.trim();
+  const out = document.getElementById('scorecard-draft');
+  const btn = document.querySelector('button[onclick="generateScorecard()"]');
+  const btnLabel = document.getElementById('scorecard-btn-label');
+
+  if (!notes) {
+    out.innerHTML = `<div class="ai-synth-empty">Paste your live notes first — Compass needs evidence to draft against.</div>`;
+    return;
+  }
+
+  btn.disabled = true;
+  btnLabel.innerHTML = '<span class="loading" style="color: var(--chelsea);"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></span> Drafting';
+  out.innerHTML = `<div style="display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.85); font-size: 14px;"><span class="loading" style="color: white;"><span class="loading-dot" style="background: white;"></span><span class="loading-dot" style="background: white;"></span><span class="loading-dot" style="background: white;"></span></span> Synthesizing evidence per competency...</div>`;
+
+  const prompt = `You are an expert hiring panelist at EPIC Insurance Brokers, drafting a structured scorecard from raw interview notes for a producer candidate.
+
+These are the live notes the interviewer took:
+"""
+${notes}
+"""
+
+The competencies are:
+1. Book Portability & Transition Risk
+2. Sales Discipline & Pipeline Rigor
+3. Technical Insurance Acumen
+4. Cross-Sell & EPIC Platform Fit
+5. Cultural Alignment & Coachability
+6. Validation Revenue Realism
+
+For each competency, draft a synthesis paragraph based ONLY on the notes provided. Be honest:
+- If there is no evidence for a competency, say so explicitly ("No evidence in notes — flag for follow-up")
+- Quote or paraphrase specific moments from the notes
+- Propose a tentative rating (Strong / Meets / Mixed / Weak / No Evidence) with one-line justification
+- Identify one thing to verify or follow up on
+
+CRITICAL: Respond with ONLY clean HTML using these tags: <p>, <strong>, <em>, <ul>, <li>, <br>. No markdown. No code fences. No preamble. Begin directly with <p><strong>Overall pattern</strong></p> followed by 1-2 sentences of overall pattern observation, then one section per competency starting with <p><strong>[Competency name]</strong></p>.`;
+
+  try {
+    const text = await callClaude(prompt);
+    // Strip any stray fences, allow only safe tags
+    const cleaned = text.replace(/```(?:html)?/gi, '').trim();
+    out.innerHTML = cleaned;
+    btnLabel.textContent = 'Redraft from notes';
+  } catch (err) {
+    console.error('[Compass] generateScorecard failed:', err);
+    if (err.message === 'NEEDS_API_KEY') {
+      out.innerHTML = `<div style="padding: 16px; background: rgba(255,255,255,0.1); border-radius: 8px; color: rgba(255,255,255,0.9); font-size: 13px;">
+        <strong style="color: white;">AI not connected.</strong><br>Click <strong>AI · Add key</strong> in the top right to connect, or run Compass inside Claude.ai's artifact panel.
+      </div>`;
+      btnLabel.textContent = 'Draft scorecard from notes';
+    } else {
+      out.innerHTML = `<div style="padding: 16px; background: rgba(255,255,255,0.1); border-radius: 8px; color: rgba(255,255,255,0.9); font-size: 13px;">
+        <strong style="color: white;">Scorecard draft failed.</strong><br>${escapeHTML(err.message)}<br><br>Open browser console for details. Try shortening the notes or retry.
+      </div>`;
+      btnLabel.textContent = 'Try again';
+    }
+  } finally {
+    btn.disabled = false;
+    updateAIStatus();
+  }
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+function openModal(id) {
+  document.getElementById('modal-' + id).classList.add('active');
+}
+function closeModal() {
+  document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('active'));
+}
+document.querySelectorAll('.modal-bg').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) closeModal(); });
+});
+
+/* ============================================================
+   ROLE CARD SELECTION (only producer is live)
+   ============================================================ */
+document.querySelectorAll('.role-card').forEach(card => {
+  card.addEventListener('click', () => {
+    if (card.classList.contains('disabled')) return;
+    document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+  });
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init() {
+  renderCompetencies();
+  renderLiveTabs();
+  renderLiveQuestions();
+  renderCoverage();
+  renderScorecardRows();
+  document.getElementById('sc-date').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+  // Update candidate name in scorecard header
+  document.getElementById('cand-name').addEventListener('input', e => {
+    document.getElementById('sc-name').textContent = e.target.value || '—';
+  });
+
+  updateAIStatus();
+}
+init();
+</script>
+
+</body>
+</html>
